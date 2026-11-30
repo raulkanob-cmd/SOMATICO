@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOMATIC ACT — INVITACIÓN DIGITAL
+   SOMATIC ACT — PERFORMANCE
    Enfoque: Mobile-first, Glassmorfismo, Material Design 3 + Fondo de video
    ========================================================================== */
 
@@ -51,6 +51,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* Con la navegación por diapositivas evita el "rebote" y el refresco al tirar */
+  overscroll-behavior-y: contain;
 }
 
 body {

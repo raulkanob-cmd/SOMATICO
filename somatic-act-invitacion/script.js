@@ -6,11 +6,15 @@ document.addEventListener("DOMContentLoaded", () => {
   // Cada módulo se inicializa de forma aislada: si uno falla, el resto sigue
   // cargando y la página nunca queda oculta o inutilizable.
   runSafely(initScrollReveal, "initScrollReveal");
+  runSafely(initSlideSnap, "initSlideSnap");
   runSafely(initSmoothScrollCue, "initSmoothScrollCue");
   runSafely(initMaterialButtons, "initMaterialButtons");
   runSafely(initScrollParallax, "initScrollParallax");
   runSafely(ensureBackgroundVideoPlays, "ensureBackgroundVideoPlays");
 });
+
+/* Controlador de navegación por diapositivas (una por gesto) */
+let slideNav = null;
 
 /**
  * Ejecuta una función de inicialización sin propagar errores.
@@ -159,19 +163,319 @@ function initScrollParallax() {
 }
 
 /**
- * Botón inferior de la portada para desplazarse suavemente hacia la Diapositiva 2.
+ * Botón inferior de la portada: salta directo a la siguiente diapositiva
+ * usando el mismo controlador de navegación (una diapositiva por gesto).
  */
 function initSmoothScrollCue() {
   const btn = document.getElementById("scroll-down-btn");
   if (!btn) return;
 
   btn.addEventListener("click", () => {
-    const selector = btn.getAttribute("data-target") || "#diapositiva-2";
-    const target = document.querySelector(selector);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (slideNav) {
+      slideNav.goToSelector(btn.getAttribute("data-target"));
     }
   });
+}
+
+/* ==========================================================================
+   NAVEGACIÓN POR DIAPOSITIVAS — UNA DIAPOSITIVA POR GESTO
+   - Rueda del ratón / trackpad, deslizar con el dedo y teclado avanzan
+     exactamente un paso cada vez (nunca se desplaza libremente).
+   - Animación de scroll rápida (450 ms, salida suave).
+   - Sin JavaScript la página scrollea con normalidad.
+   ========================================================================== */
+function initSlideSnap() {
+  const sections = Array.from(
+    document.querySelectorAll(".invitation-shell > .slide, .site-footer")
+  );
+  if (sections.length < 2) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const ANIM_MS = 450; // duración de la animación de scroll (rápida)
+  const SETTLE_MS = 220; // reajuste fino si cambia la altura de la pantalla
+  const WHEEL_STEP = 40; // px acumulados que equivalen a un "notch" de rueda
+  const TOUCH_STEP = 48; // px de deslizamiento que equivalen a un paso
+
+  let stops = []; // posiciones exactas a las que se puede detener la página
+  let current = 0; // índice de la diapositiva actual
+  let animating = false;
+  let lockUntil = 0; // ignora gestos mientras está bloqueado
+  let animToken = 0;
+
+  // Nuestro animador trabaja fotograma a fotograma: desactivamos el scroll
+  // suave del CSS para que no compita con él.
+  document.documentElement.style.scrollBehavior = "auto";
+
+  function maxScroll() {
+    return Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+  }
+
+  /** Calcula cada punto de paro: inicio de cada diapositiva (+ su final si es más alta que la pantalla). */
+  function computeStops() {
+    const vh = window.innerHeight;
+    const max = maxScroll();
+    const raw = [];
+
+    sections.forEach((section) => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      raw.push(Math.round(top));
+      if (section.offsetHeight > vh + 60) {
+        raw.push(Math.round(top + section.offsetHeight - vh));
+      }
+    });
+    raw.push(Math.round(max)); // pie de página
+
+    const merged = [];
+    raw
+      .filter((value) => value >= 0 && value <= max)
+      .sort((a, b) => a - b)
+      .forEach((value) => {
+        if (!merged.length || value - merged[merged.length - 1] >= 40) {
+          merged.push(value);
+        }
+      });
+
+    stops = merged.length ? merged : [0];
+  }
+
+  function nearestIndex(y) {
+    let index = 0;
+    let best = Infinity;
+    stops.forEach((stop, i) => {
+      const distance = Math.abs(stop - y);
+      if (distance < best) {
+        best = distance;
+        index = i;
+      }
+    });
+    return index;
+  }
+
+  function isLocked() {
+    return animating || performance.now() < lockUntil;
+  }
+
+  function animateTo(target, duration, onDone) {
+    const start = window.scrollY;
+    const token = ++animToken;
+
+    if (Math.abs(target - start) < 1) {
+      if (onDone) onDone();
+      return;
+    }
+
+    if (prefersReduced) {
+      window.scrollTo(0, target);
+      if (onDone) onDone();
+      return;
+    }
+
+    animating = true;
+    const startedAt = performance.now();
+
+    const frame = (now) => {
+      if (token !== animToken) return;
+      const progress = Math.min(1, (now - startedAt) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3); // rápido al inicio, frena al final
+      window.scrollTo(0, start + (target - start) * eased);
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        animating = false;
+        if (onDone) onDone();
+      }
+    };
+
+    requestAnimationFrame(frame);
+  }
+
+  /** Tras el salto, reajusta si la barra de direcciones móvil cambió la altura. */
+  function settle() {
+    window.setTimeout(() => {
+      if (animating) return;
+      computeStops();
+      current = nearestIndex(window.scrollY);
+      const target = stops[current];
+      if (Math.abs(window.scrollY - target) > 24) {
+        animateTo(target, SETTLE_MS);
+      }
+    }, 90);
+  }
+
+  function goTo(index, lockMs) {
+    if (animating) return;
+    const targetIndex = Math.max(0, Math.min(stops.length - 1, index));
+    if (targetIndex === current && Math.abs(window.scrollY - stops[targetIndex]) < 1) {
+      return;
+    }
+    current = targetIndex;
+    lockUntil = performance.now() + (lockMs || 600);
+    animateTo(stops[targetIndex], ANIM_MS, settle);
+  }
+
+  function goToSelector(selector) {
+    const element = selector ? document.querySelector(selector) : null;
+    if (!element) {
+      goTo(current + 1);
+      return;
+    }
+    const top = Math.round(element.getBoundingClientRect().top + window.scrollY);
+    let index = stops.findIndex((stop) => Math.abs(stop - top) <= 2);
+    if (index < 0) index = nearestIndex(top);
+    goTo(index);
+  }
+
+  function isInteractive(target) {
+    if (!target || !target.closest) return false;
+    return Boolean(
+      target.closest("button, a, input, select, textarea, [role='button']")
+    );
+  }
+
+  computeStops();
+  current = nearestIndex(window.scrollY);
+
+  /* ── Rueda / trackpad ─────────────────────────────────────────── */
+  let wheelAccumulator = 0;
+  window.addEventListener(
+    "wheel",
+    (event) => {
+      if (event.ctrlKey || event.metaKey) return; // deja funcionar el zoom
+      if (Math.abs(event.deltaY) < 1) return;
+      event.preventDefault();
+
+      if (isLocked()) {
+        wheelAccumulator = 0; // el momentum no debe sumar para otro paso
+        return;
+      }
+
+      wheelAccumulator += event.deltaY;
+      if (Math.abs(wheelAccumulator) >= WHEEL_STEP) {
+        const direction = wheelAccumulator > 0 ? 1 : -1;
+        wheelAccumulator = 0;
+        goTo(current + direction, 900);
+      }
+    },
+    { passive: false }
+  );
+
+  /* ── Deslizar con el dedo (móvil) ─────────────────────────────── */
+  let touchStartY = null;
+
+  window.addEventListener(
+    "touchstart",
+    (event) => {
+      touchStartY =
+        event.touches.length === 1 ? event.touches[0].clientY : null;
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchmove",
+    (event) => {
+      if (event.touches.length > 1) return; // permite el zoom con dos dedos
+      if (touchStartY !== null) event.preventDefault(); // sin scroll libre
+    },
+    { passive: false }
+  );
+
+  window.addEventListener(
+    "touchend",
+    (event) => {
+      if (touchStartY === null || !event.changedTouches.length) return;
+      const delta = touchStartY - event.changedTouches[0].clientY;
+      touchStartY = null;
+
+      if (isLocked() || Math.abs(delta) < TOUCH_STEP) return;
+      goTo(current + (delta > 0 ? 1 : -1), 600);
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchcancel",
+    () => {
+      touchStartY = null;
+    },
+    { passive: true }
+  );
+
+  /* ── Teclado ──────────────────────────────────────────────────── */
+  window.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+      return;
+    }
+    if (isInteractive(event.target) && (event.key === " " || event.key === "Spacebar")) {
+      return; // el espacio activa el botón/enlace enfocado
+    }
+
+    let direction = 0;
+    switch (event.key) {
+      case "ArrowDown":
+      case "PageDown":
+        direction = 1;
+        break;
+      case "ArrowUp":
+      case "PageUp":
+        direction = -1;
+        break;
+      case " ":
+      case "Spacebar":
+        direction = 1;
+        break;
+      case "Home":
+        event.preventDefault();
+        goTo(0, 400);
+        return;
+      case "End":
+        event.preventDefault();
+        goTo(stops.length - 1, 400);
+        return;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    if (isLocked()) return;
+    goTo(current + direction, 400);
+  });
+
+  /* ── Mantener sincronizados los puntos de paro ────────────────── */
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!animating) current = nearestIndex(window.scrollY);
+    },
+    { passive: true }
+  );
+
+  let resizeTimer = 0;
+  window.addEventListener(
+    "resize",
+    () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        computeStops();
+        if (!animating) current = nearestIndex(window.scrollY);
+      }, 150);
+    },
+    { passive: true }
+  );
+
+  slideNav = {
+    goTo: (index) => goTo(index, 600),
+    goToSelector,
+    next: () => goTo(current + 1, 600),
+    prev: () => goTo(current - 1, 600),
+    currentIndex: () => current,
+    count: () => stops.length,
+  };
 }
 
 /**
