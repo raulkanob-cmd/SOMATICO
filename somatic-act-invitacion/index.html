@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#9e1557" />
+  <title>Somatic Act — Invitación Digital</title>
+
+  <!-- Google Fonts: Tipografía minimalista (Plus Jakarta Sans & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Google Material Symbols Outlined -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    rel="stylesheet"
+  />
+
+  <!-- Google Material Components Web (Material Design CSS + Ripple/Elevation) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css"
+  />
+
+  <!-- Estilos propios del proyecto -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       FONDO DE VIDEO FIJO + CAPA CREMA / BEIGE TRANSLÚCIDA
+       - En escritorio (horizontal): se reproduce horizontal tal cual está.
+       - En móvil / vertical: se rota automáticamente 90° a vertical.
+       - Fallback elegante por si el navegador bloquea o aún carga el video.
+       ===================================================================== -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-fallback"></div>
+    <video
+      id="bg-video"
+      class="bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    >
+      <source src="assets/fondo-horizontal.mp4" type="video/mp4" />
+    </video>
+    <!-- Capa de transparencia que convierte el blanco del video en tono crema / beige cálido -->
+    <div class="video-cream-overlay"></div>
+  </div>
+
+  <!-- =====================================================================
+       MODO ESCRITORIO: PANELES LATERALES GLASSMÓRFICOS DECORATIVOS
+       (En pantallas >= 900px enmarcan la columna central estilo móvil)
+       ===================================================================== -->
+  <aside class="desktop-side-panel desktop-side-panel--left" aria-hidden="true">
+    <div class="side-panel-glass" data-parallax="0.06">
+      <div class="side-panel-accent side-panel-accent--magenta"></div>
+      <span class="side-panel-tag">RESPIRACIÓN CELULAR</span>
+      <div class="side-panel-line"></div>
+      <span class="side-panel-tag side-panel-tag--muted">PERFORMANCE</span>
+    </div>
+  </aside>
+
+  <aside class="desktop-side-panel desktop-side-panel--right" aria-hidden="true">
+    <div class="side-panel-glass" data-parallax="-0.06">
+      <div class="side-panel-accent side-panel-accent--blue"></div>
+      <span class="side-panel-tag">1 DIC · 2026</span>
+      <div class="side-panel-line"></div>
+      <span class="side-panel-tag side-panel-tag--muted">16:15 HRS</span>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       CONTENEDOR PRINCIPAL DE LA INVITACIÓN (COLUMNA MOBILE-FIRST CENTRADA)
+       ===================================================================== -->
+  <main class="invitation-shell">
+
+    <!-- ===================================================================
+         DIAPOSITIVA 1: HERO / PORTADA
+         - Título "Somatic Act" (#9e1557 / #4eacd4)
+         - Medio círculo sólido debajo del título
+         - Tarjeta glassmorfismo con Texto 1
+         - Botón/indicador inferior Material Design para scroll suave
+         =================================================================== -->
+    <section id="diapositiva-1" class="slide slide--hero" aria-label="Portada Somatic Act">
+      <div class="slide-inner hero-inner">
+        <header class="hero-header" data-reveal data-delay="0">
+          <h1 class="hero-title" aria-label="Somatic Act">
+            <span class="hero-title-top">SOMATIC</span>
+            <span class="hero-title-bottom">ACT</span>
+          </h1>
+        </header>
+
+        <!-- Forma geométrica: medio círculo sólido de la paleta -->
+        <div class="hero-semicircle-wrap" data-reveal data-delay="120" aria-hidden="true">
+          <div class="hero-semicircle" data-parallax="0.08"></div>
+        </div>
+
+        <!-- Bloque de texto: Tarjeta Glassmorfismo con Texto 1 -->
+        <article class="glass-card hero-card" data-reveal data-delay="220">
+          <p class="text-body text-body--lead">
+            para activar esta performance<br />
+            han de formar un círculo<br />
+            en medio de la sala
+          </p>
+          <div class="accent-divider" aria-hidden="true"></div>
+        </article>
+
+        <!-- Indicador inferior: Botón Google Material Symbols con scroll suave -->
+        <div class="scroll-cue-wrap" data-reveal data-delay="340">
+          <button
+            id="scroll-down-btn"
+            type="button"
+            class="mdc-icon-button md3-scroll-btn"
+            aria-label="Desplazar hacia la siguiente sección"
+            data-target="#diapositiva-2"
+          >
+            <span class="mdc-icon-button__ripple"></span>
+            <span class="material-symbols-outlined md3-scroll-icon" aria-hidden="true">
+              keyboard_arrow_down
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DIAPOSITIVA 2: INFORMACIÓN
+         - Tarjeta principal estilo glassmorfismo con Texto 2
+         - Sub-bloque inferior complementario con Texto 1
+         =================================================================== -->
+    <section id="diapositiva-2" class="slide slide--info" aria-label="Información de la performance">
+      <div class="slide-inner">
+        <article class="glass-card info-card" data-reveal data-delay="60">
+          <div class="info-primary" data-reveal data-delay="140">
+            <p class="text-body text-body--poetic">
+              Te invitamos a esta primera<br />
+              danza de la vida, nuestra<br />
+              respiración celular.
+            </p>
+            <p class="text-body text-body--poetic">
+              Danza que nos sostiene<br />
+              y acompaña desde el vientre<br />
+              materno hasta nuestra<br />
+              última exhalación.
+            </p>
+          </div>
+
+          <!-- Sub-bloque inferior complementario (Texto 1) -->
+          <div class="info-subblock" data-reveal data-delay="240">
+            <p class="text-body text-body--sub">
+              para activar esta performance<br />
+              han de formar un círculo<br />
+              en medio de la sala
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DIAPOSITIVA 3: ELENCO
+         - Contenedor glassmorfismo con título "Elenco"
+         - Bloque destacado: "Titular" + "Virginia Nogués" sobre línea divisoria
+         - Lista vertical: 4 nombres separados por líneas horizontales
+         =================================================================== -->
+    <section id="diapositiva-3" class="slide slide--cast" aria-label="Elenco">
+      <div class="slide-inner">
+        <article class="glass-card cast-card" data-reveal data-delay="60">
+          <h2 class="section-heading" data-reveal data-delay="120">ELENCO</h2>
+
+          <!-- Bloque destacado: Titular -->
+          <div class="cast-titular" data-reveal data-delay="190">
+            <span class="cast-role">Titular</span>
+            <p class="cast-name cast-name--lead">Virginia Nogués</p>
+            <p class="cast-phone">+34 635 345 428</p>
+          </div>
+
+          <hr class="cast-divider cast-divider--strong" />
+
+          <!-- Lista vertical de 4 integrantes -->
+          <ul class="cast-list">
+            <li class="cast-item" data-reveal data-delay="240">
+              <span class="cast-name">Alejandra Albero</span>
+            </li>
+            <li class="cast-item" data-reveal data-delay="300">
+              <span class="cast-name">Ollin Juárez</span>
+            </li>
+            <li class="cast-item" data-reveal data-delay="360">
+              <span class="cast-name">Jennifer Guadarrama</span>
+            </li>
+            <li class="cast-item" data-reveal data-delay="420">
+              <span class="cast-name">Raúl Cano</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DIAPOSITIVA 4: FECHA Y UBICACIÓN
+         - Encabezado de fecha y hora: "1 DIC" (grande), "2026" y "16:15"
+         - Contenedor de ubicación glassmorfismo responsivo con iframe Maps
+         =================================================================== -->
+    <section id="diapositiva-4" class="slide slide--event" aria-label="Fecha y ubicación">
+      <div class="slide-inner">
+        <header class="event-datetime glass-card" data-reveal data-delay="60">
+          <p class="event-day" data-reveal data-delay="120">1 DIC</p>
+          <p class="event-year" data-reveal data-delay="180">2026</p>
+          <p class="event-time" data-reveal data-delay="240">16:15</p>
+        </header>
+
+        <div class="glass-card map-card" data-reveal data-delay="300">
+          <div class="map-header">
+            <span class="material-symbols-outlined map-pin-icon" aria-hidden="true">location_on</span>
+            <span class="map-label">Escuela de Artes Escénicas, Visuales y Música UG</span>
+          </div>
+          <div class="map-frame-wrap">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29798.22794658327!2d-101.3115392256836!3d21.001514500000013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842b76a04631128d%3A0x222ab6ceccffab68!2sEscuela%20de%20Artes%20Esc%C3%A9nicas%2C%20Visuales%20y%20Musica%20UG!5e0!3m2!1ses-419!2smx!4v1796021176357!5m2!4ses-419!2smx"
+              width="600"
+              height="450"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Mapa de ubicación - Escuela de Artes Escénicas, Visuales y Música UG"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER / FULLER SÓLIDO A ANCHO COMPLETO (#9e1557, #4eacd4, #f7f0e9)
+       - Botón Google Material Design: "WhatsApp"
+       - Botón Google Material Design: "Conoce el programa"
+       - Dos logos alineados en la parte inferior (izquierda y derecha)
+       ===================================================================== -->
+  <footer id="footer-fuller" class="site-footer" aria-label="Contacto y créditos">
+    <div class="footer-top-band">
+      <div class="footer-content">
+        <div class="footer-actions" data-reveal data-delay="80">
+          <!-- Botón Material Design: WhatsApp -->
+          <a
+            href="https://wa.me/34635345428"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mdc-button mdc-button--raised md3-btn md3-btn--whatsapp"
+          >
+            <span class="mdc-button__ripple"></span>
+            <span class="material-symbols-outlined mdc-button__icon" aria-hidden="true">chat</span>
+            <span class="mdc-button__label">WhatsApp</span>
+          </a>
+
+          <!-- Botón Material Design: Conoce el programa -->
+          <a
+            href="https://www.instagram.com/p/DgQECeaI2W5/?img_index=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mdc-button mdc-button--raised md3-btn md3-btn--program"
+          >
+            <span class="mdc-button__ripple"></span>
+            <span class="material-symbols-outlined mdc-button__icon" aria-hidden="true">menu_book</span>
+            <span class="mdc-button__label">Conoce el programa</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Franja inferior sólida #f7f0e9 con los dos logos alineados izquierda y derecha -->
+    <div class="footer-logos-band">
+      <div class="footer-logos-inner" data-reveal data-delay="140">
+        <div class="footer-logo-slot footer-logo-slot--left">
+          <img
+            src="assets/logo-1.png"
+            alt="Peligro: Edificio Tomado"
+            class="footer-logo-img footer-logo-img--multiply"
+            loading="lazy"
+          />
+        </div>
+        <div class="footer-logo-slot footer-logo-slot--right">
+          <img
+            src="assets/logo-2.png"
+            alt="Universidad de Guanajuato"
+            class="footer-logo-img"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Google Material Components Web JS (para Ripple oficial) -->
+  <script src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
+  <!-- Lógica de scroll, parallax e interacciones -->
+  <script src="script.js"></script>
+</body>
+</html>

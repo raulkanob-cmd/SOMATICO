@@ -1,0 +1,808 @@
+/* ==========================================================================
+   SOMATIC ACT — INVITACIÓN DIGITAL
+   Enfoque: Mobile-first, Glassmorfismo, Material Design 3 + Fondo de video
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial */
+  --color-magenta: #9e1557;
+  --color-magenta-dark: #7a0f42;
+  --color-blue: #4eacd4;
+  --color-blue-dark: #2c88b0;
+  --color-cream: #f7f0e9;
+  --color-cream-deep: #efe2d3;
+  --color-ink: #471d31;
+  --color-ink-soft: rgba(71, 29, 49, 0.78);
+
+  /* Tokens Glassmorfismo derivados de #f7f0e9, #9e1557 y #4eacd4 */
+  --glass-bg: rgba(247, 240, 233, 0.56);
+  --glass-bg-strong: rgba(247, 240, 233, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass-border-tint: rgba(158, 21, 87, 0.14);
+  --glass-shadow:
+    0 18px 46px rgba(71, 29, 49, 0.10),
+    0 2px 10px rgba(78, 172, 212, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+  /* Tipografías */
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Geometría columna mobile-first */
+  --col-max-width: 440px;
+  --radius-card: 28px;
+  --radius-pill: 9999px;
+
+  /* Overrides Material Components Web */
+  --mdc-theme-primary: #9e1557;
+  --mdc-theme-secondary: #4eacd4;
+  --mdc-theme-on-primary: #f7f0e9;
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-cream);
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   FONDO DE VIDEO FIJO + CAPA CREMA / BEIGE
+   ========================================================================== */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Fallback elegante crema/beige si el video tarda o no está disponible */
+.bg-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(247, 240, 233, 0.95), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(235, 219, 200, 0.9), transparent 55%),
+    linear-gradient(155deg, #f7f0e9 0%, #efe2d2 50%, #f5ece2 100%);
+}
+
+/* En escritorio / horizontal: el video se muestra horizontal tal cual está */
+.bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100dvh;
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  filter: contrast(1.04) brightness(1.02);
+  will-change: transform;
+}
+
+/* En modo vertical (teléfonos o ventana vertical): voltea el video 90° a vertical */
+@media (orientation: portrait), (max-width: 899px) and (max-aspect-ratio: 1 / 1) {
+  .bg-video {
+    width: 100dvh;
+    height: 100vw;
+    min-width: 100dvh;
+    min-height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+/* Capa de transparencia crema/beige sobre el video blanco para darle calidez */
+.video-cream-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(247, 240, 233, 0.35), rgba(236, 220, 199, 0.52)),
+    linear-gradient(
+      180deg,
+      rgba(247, 240, 233, 0.56) 0%,
+      rgba(242, 229, 212, 0.62) 50%,
+      rgba(247, 240, 233, 0.58) 100%
+    );
+  mix-blend-mode: multiply;
+}
+
+.video-cream-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(247, 240, 233, 0.24);
+}
+
+/* ==========================================================================
+   MODO ESCRITORIO: PANELES LATERALES GLASSMÓRFICOS
+   ========================================================================== */
+.desktop-side-panel {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .desktop-side-panel {
+    position: fixed;
+    top: 28px;
+    bottom: 28px;
+    width: calc((100vw - var(--col-max-width)) / 2 - 42px);
+    max-width: 340px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .desktop-side-panel--left {
+    left: 24px;
+  }
+
+  .desktop-side-panel--right {
+    right: 24px;
+  }
+
+  .side-panel-glass {
+    width: 100%;
+    height: 100%;
+    border-radius: 32px;
+    background: linear-gradient(
+      160deg,
+      rgba(247, 240, 233, 0.38) 0%,
+      rgba(247, 240, 233, 0.18) 100%
+    );
+    backdrop-filter: blur(16px) saturate(125%);
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow:
+      0 20px 50px rgba(71, 29, 49, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 28px 18px;
+    transition: transform 0.2s ease-out;
+  }
+
+  .side-panel-accent {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    opacity: 0.85;
+  }
+
+  .side-panel-accent--magenta {
+    background: radial-gradient(circle at 35% 35%, rgba(158, 21, 87, 0.35), rgba(158, 21, 87, 0.08));
+    border: 1px solid rgba(158, 21, 87, 0.28);
+  }
+
+  .side-panel-accent--blue {
+    background: radial-gradient(circle at 35% 35%, rgba(78, 172, 212, 0.38), rgba(78, 172, 212, 0.08));
+    border: 1px solid rgba(78, 172, 212, 0.32);
+  }
+
+  .side-panel-tag {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-align: center;
+    color: rgba(158, 21, 87, 0.72);
+  }
+
+  .side-panel-tag--muted {
+    color: rgba(44, 136, 176, 0.72);
+  }
+
+  .side-panel-line {
+    width: 1px;
+    height: 54px;
+    background: linear-gradient(
+      180deg,
+      rgba(158, 21, 87, 0.32),
+      rgba(78, 172, 212, 0.32)
+    );
+  }
+}
+
+/* ==========================================================================
+   COLUMNA PRINCIPAL Y DIAPOSITIVAS (MOBILE-FIRST)
+   ========================================================================== */
+.invitation-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--col-max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.slide {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 0;
+}
+
+.slide--event {
+  min-height: auto;
+  padding: 56px 0 64px;
+}
+
+.slide-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* ==========================================================================
+   COMPONENTE GLASSMORFISMO BASE
+   ========================================================================== */
+.glass-card {
+  position: relative;
+  width: 100%;
+  padding: 30px 24px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(
+    145deg,
+    rgba(247, 240, 233, 0.68) 0%,
+    rgba(247, 240, 233, 0.44) 100%
+  );
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+}
+
+/* Brillo sutil de la paleta en la esquina superior de cada tarjeta glass */
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(158, 21, 87, 0.08), transparent 46%),
+    radial-gradient(circle at 92% 100%, rgba(78, 172, 212, 0.10), transparent 48%);
+}
+
+/* Tipografía base de párrafos */
+.text-body {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  color: var(--color-ink);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.text-body--lead {
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+.text-body--poetic {
+  font-size: 1.05rem;
+  line-height: 1.72;
+}
+
+.text-body--poetic + .text-body--poetic {
+  margin-top: 18px;
+}
+
+.text-body--sub {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+.accent-divider {
+  position: relative;
+  width: 120px;
+  height: 2px;
+  margin: 18px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-magenta) 50%,
+    transparent 100%
+  );
+}
+
+/* ==========================================================================
+   DIAPOSITIVA 1: HERO / PORTADA
+   ========================================================================== */
+.hero-inner {
+  gap: 0;
+  padding-top: 12px;
+}
+
+.hero-header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title-top {
+  font-size: clamp(2.85rem, 12vw, 3.6rem);
+  color: var(--color-magenta);
+  text-shadow: 0 2px 18px rgba(247, 240, 233, 0.85);
+}
+
+.hero-title-bottom {
+  font-size: clamp(2.65rem, 11vw, 3.35rem);
+  color: var(--color-blue);
+  margin-top: 2px;
+  text-shadow: 0 2px 18px rgba(247, 240, 233, 0.85);
+}
+
+/* Medio círculo sólido de la paleta debajo del título (según Diapositiva 1) */
+.hero-semicircle-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+  margin-bottom: -18px;
+  z-index: 1;
+}
+
+.hero-semicircle {
+  width: 184px;
+  height: 92px;
+  background: linear-gradient(180deg, var(--color-magenta) 0%, #b51f66 100%);
+  border-radius: 0 0 184px 184px;
+  box-shadow:
+    0 12px 28px rgba(158, 21, 87, 0.22),
+    inset 0 -3px 0 rgba(78, 172, 212, 0.45);
+  border: 3px solid var(--color-cream);
+  border-top: 0;
+}
+
+.hero-card {
+  z-index: 2;
+  padding-top: 34px;
+  padding-bottom: 28px;
+}
+
+/* Indicador inferior Material Design (botón circular con ripple y rebote suave) */
+.scroll-cue-wrap {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.md3-scroll-btn {
+  --mdc-ripple-color: var(--color-magenta);
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50%;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(158, 21, 87, 0.22);
+  color: var(--color-magenta);
+  box-shadow:
+    0 8px 22px rgba(71, 29, 49, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease;
+  animation: floatScrollCue 2.6s ease-in-out infinite;
+}
+
+.md3-scroll-btn:hover {
+  transform: translateY(3px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(158, 21, 87, 0.22);
+}
+
+.md3-scroll-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+@keyframes floatScrollCue {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+/* ==========================================================================
+   DIAPOSITIVA 2: INFORMACIÓN
+   ========================================================================== */
+.info-card {
+  padding: 36px 26px 26px;
+}
+
+.info-primary {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.info-subblock {
+  position: relative;
+  margin-top: 8px;
+  padding: 18px 16px 14px;
+  border-radius: 18px;
+  background: rgba(247, 240, 233, 0.55);
+  border: 1px solid rgba(158, 21, 87, 0.15);
+  border-bottom: 2px solid rgba(78, 172, 212, 0.45);
+}
+
+/* ==========================================================================
+   DIAPOSITIVA 3: ELENCO
+   ========================================================================== */
+.cast-card {
+  padding: 34px 26px 32px;
+  text-align: center;
+}
+
+.section-heading {
+  position: relative;
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 9vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--color-magenta);
+}
+
+.cast-titular {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.cast-role {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-blue-dark);
+  margin-bottom: 6px;
+}
+
+.cast-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--color-magenta-dark);
+  letter-spacing: 0.02em;
+}
+
+.cast-name--lead {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--color-magenta);
+}
+
+.cast-phone {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-blue-dark);
+}
+
+.cast-divider {
+  border: 0;
+  height: 1px;
+  margin: 4px auto 12px;
+  width: 78%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(158, 21, 87, 0.42),
+    transparent
+  );
+}
+
+.cast-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cast-item {
+  padding: 15px 8px;
+  border-bottom: 1px solid rgba(158, 21, 87, 0.22);
+}
+
+.cast-item:last-child {
+  border-bottom: 1px solid rgba(158, 21, 87, 0.22);
+}
+
+/* ==========================================================================
+   DIAPOSITIVA 4: FECHA Y UBICACIÓN
+   ========================================================================== */
+.event-datetime {
+  text-align: center;
+  padding: 28px 24px;
+}
+
+.event-day {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 14vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--color-magenta);
+}
+
+.event-year {
+  margin: 6px 0 2px;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-blue-dark);
+}
+
+.event-time {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-ink);
+}
+
+.map-card {
+  padding: 18px;
+}
+
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.map-pin-icon {
+  color: var(--color-magenta);
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.map-label {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.map-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(78, 172, 212, 0.32);
+  background: var(--color-cream-deep);
+}
+
+.map-frame-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ==========================================================================
+   FOOTER / FULLER SÓLIDO A ANCHO COMPLETO (#9e1557, #4eacd4, #f7f0e9)
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.footer-top-band {
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-magenta) 0%, #87104a 60%, #731043 100%);
+  border-top: 4px solid var(--color-blue);
+  padding: 34px 20px 30px;
+  box-shadow: 0 -10px 34px rgba(71, 29, 49, 0.16);
+}
+
+.footer-content {
+  max-width: var(--col-max-width);
+  margin: 0 auto;
+}
+
+.footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* Botones Material Design 3 elevados (WhatsApp + Conoce el programa) */
+.md3-btn {
+  --mdc-ripple-color: #ffffff;
+  position: relative;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 24px !important;
+  border-radius: var(--radius-pill) !important;
+  font-family: var(--font-display) !important;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: none !important;
+  text-decoration: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.22s cubic-bezier(0.2, 0, 0, 1),
+    filter 0.2s ease;
+}
+
+.md3-btn .mdc-button__icon {
+  margin: 0 !important;
+  font-size: 20px !important;
+}
+
+.md3-btn--whatsapp {
+  background-color: var(--color-cream) !important;
+  color: var(--color-magenta) !important;
+  --mdc-ripple-color: #9e1557;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16) !important;
+}
+
+.md3-btn--program {
+  background-color: var(--color-blue) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18) !important;
+}
+
+.md3-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
+}
+
+.md3-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Franja inferior sólida #f7f0e9 para los 2 logos (izquierda y derecha) */
+.footer-logos-band {
+  width: 100%;
+  background-color: var(--color-cream);
+  border-top: 1px solid rgba(158, 21, 87, 0.14);
+  padding: 20px 20px 24px;
+}
+
+.footer-logos-inner {
+  max-width: var(--col-max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-logo-slot {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+}
+
+.footer-logo-slot--left {
+  justify-content: flex-start;
+}
+
+.footer-logo-slot--right {
+  justify-content: flex-end;
+}
+
+.footer-logo-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 54px;
+  object-fit: contain;
+}
+
+/* Elimina visualmente el fondo claro cuadriculado de logo-1 sobre #f7f0e9 */
+.footer-logo-img--multiply {
+  mix-blend-mode: multiply;
+}
+
+/* ==========================================================================
+   ANIMACIONES DE REVELADO CON SCROLL HACIA ABAJO
+   ========================================================================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Efecto ripple de respaldo si el CDN de Material no estuviera disponible offline */
+.md-fallback-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: currentColor;
+  opacity: 0.22;
+  pointer-events: none;
+  animation: mdFallbackRipple 0.55s ease-out forwards;
+}
+
+@keyframes mdFallbackRipple {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .md3-scroll-btn {
+    animation: none;
+  }
+}
