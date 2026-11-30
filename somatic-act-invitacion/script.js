@@ -3,12 +3,25 @@
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  initMaterialButtons();
-  initScrollReveal();
-  initScrollParallax();
-  initSmoothScrollCue();
-  ensureBackgroundVideoPlays();
+  // Cada módulo se inicializa de forma aislada: si uno falla, el resto sigue
+  // cargando y la página nunca queda oculta o inutilizable.
+  runSafely(initScrollReveal, "initScrollReveal");
+  runSafely(initSmoothScrollCue, "initSmoothScrollCue");
+  runSafely(initMaterialButtons, "initMaterialButtons");
+  runSafely(initScrollParallax, "initScrollParallax");
+  runSafely(ensureBackgroundVideoPlays, "ensureBackgroundVideoPlays");
 });
+
+/**
+ * Ejecuta una función de inicialización sin propagar errores.
+ */
+function runSafely(fn, name) {
+  try {
+    fn();
+  } catch (error) {
+    console.warn(`[Somatic Act] ${name} no pudo iniciarse:`, error);
+  }
+}
 
 /**
  * Inicializa el efecto Ripple oficial de Google Material Components Web
@@ -50,6 +63,9 @@ function initMaterialButtons() {
 function initScrollReveal() {
   const targets = Array.from(document.querySelectorAll("[data-reveal]"));
   if (!targets.length) return;
+
+  // Avisa al respaldo del <head> de que las animaciones están bajo control
+  window.__somaticRevealReady = true;
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (prefersReduced || !("IntersectionObserver" in window)) {
@@ -164,6 +180,14 @@ function initSmoothScrollCue() {
 function ensureBackgroundVideoPlays() {
   const video = document.getElementById("bg-video");
   if (!video) return;
+
+  // Accesibilidad: si el usuario pide movimiento reducido, no se reproduce
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) {
+    video.removeAttribute("autoplay");
+    video.pause();
+    return;
+  }
 
   video.muted = true;
   video.defaultMuted = true;

@@ -7,102 +7,88 @@
   <title>Somatic Act — Invitación Digital</title>
   <meta
     name="description"
-    content="Te invitamos a esta primera danza de la vida, nuestra respiración celular. 1 DIC 2026 · 16:15 h · Escuela de Artes Escénicas, Visuales y Música UG."
+    content="Tu cuerpo recuerda lo que la mente olvida. 1 DIC 2026 · 16:15 h · Escuela de Artes Escénicas, Visuales y Música UG."
   />
+
+  <!--
+    Las animaciones de entrada sólo se ocultan si hay JavaScript.
+    Si el script no carga, el contenido se muestra de inmediato.
+  -->
+  <script>
+    document.documentElement.classList.add("js");
+    window.addEventListener("load", function () {
+      window.setTimeout(function () {
+        if (window.__somaticRevealReady) return;
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }, 2000);
+    });
+  </script>
 
   <!-- Icono de pestaña -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="canonical" href="https://raulkanob-cmd.github.io/SOMATICO/" />
 
-  <!-- Vista previa enriquecida para WhatsApp, Telegram y redes sociales (Open Graph) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_MX" />
-  <meta property="og:site_name" content="Somatic Act" />
-  <meta property="og:title" content="Somatic Act — Invitación Digital" />
-  <meta
-    property="og:description"
-    content="Te invitamos a esta primera danza de la vida, nuestra respiración celular. 1 DIC 2026 · 16:15 h · Universidad de Guanajuato."
-  />
-  <meta property="og:image" content="assets/og-image.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
+  <!-- ═══════════════════════════════════════════════════════════════
+       CARÁTULA DE LA PÁGINA (Open Graph) — URLs ABSOLUTAS para que
+       WhatsApp / Telegram / Facebook muestren la miniatura y no sólo texto
+       ═══════════════════════════════════════════════════════════════ -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:locale"      content="es_MX" />
+  <meta property="og:site_name"   content="Somatic Act" />
+  <meta property="og:url"         content="https://raulkanob-cmd.github.io/SOMATICO/" />
+  <meta property="og:title"       content="Somatic Act — Invitación Digital" />
+  <meta property="og:description" content="Tu cuerpo recuerda lo que la mente olvida. 1 DIC 2026 · 16:15 h · Universidad de Guanajuato." />
+  <meta property="og:image"       content="https://raulkanob-cmd.github.io/SOMATICO/assets/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://raulkanob-cmd.github.io/SOMATICO/assets/og-image.jpg" />
+  <meta property="og:image:type"  content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta
-    property="og:image:alt"
-    content="Somatic Act — Invitación Digital, 1 DIC 2026 · 16:15 h · Universidad de Guanajuato"
-  />
+  <meta property="og:image:alt"   content="Somatic Act — Invitación Digital. 1 DIC 2026, 16:15 h, Universidad de Guanajuato." />
 
-  <!-- Tarjeta de respaldo (Twitter / X / apps de mensajería) -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Somatic Act — Invitación Digital" />
-  <meta
-    name="twitter:description"
-    content="Te invitamos a esta primera danza de la vida, nuestra respiración celular. 1 DIC 2026 · 16:15 h · Universidad de Guanajuato."
-  />
-  <meta name="twitter:image" content="assets/og-image.jpg" />
-  <meta
-    name="description"
-    content="Te invitamos a esta primera danza de la vida, nuestra respiración celular. 1 DIC 2026 · 16:15 h · Escuela de Artes Escénicas, Visuales y Música UG."
-  />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <!-- Twitter / X (también lo lee WhatsApp como respaldo) -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Somatic Act — Invitación Digital" />
+  <meta name="twitter:description" content="Tu cuerpo recuerda lo que la mente olvida. 1 DIC 2026 · 16:15 h · Universidad de Guanajuato." />
+  <meta name="twitter:image"       content="https://raulkanob-cmd.github.io/SOMATICO/assets/og-image.jpg" />
 
-  <!-- Vista previa enriquecida para WhatsApp, Telegram, Facebook y X (Open Graph) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_MX" />
-  <meta property="og:site_name" content="Somatic Act" />
-  <meta property="og:title" content="Somatic Act — Invitación Digital" />
-  <meta
-    property="og:description"
-    content="Te invitamos a esta primera danza de la vida, nuestra respiración celular. 1 DIC 2026 · 16:15 h · Escuela de Artes Escénicas, Visuales y Música UG."
-  />
-  <meta property="og:url" content="https://TU-USUARIO.github.io/TU-REPOSITORIO/" />
-  <meta property="og:image" content="assets/og-image.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta
-    property="og:image:alt"
-    content="Somatic Act — Invitación Digital, 1 de diciembre de 2026 a las 16:15 h en la Universidad de Guanajuato"
-  />
-
-  <!-- Tarjeta para X / Twitter y respaldo de mensajería -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Somatic Act — Invitación Digital" />
-  <meta
-    name="twitter:description"
-    content="Te invitamos a esta primera danza de la vida, nuestra respiración celular. 1 DIC 2026 · 16:15 h · Universidad de Guanajuato."
-  />
-  <meta name="twitter:image" content="assets/og-image.jpg" />
-
-  <!-- Google Fonts: Tipografía minimalista (Plus Jakarta Sans & Inter) -->
+  <!-- ═══════════════════════════════════════════════════════════
+       PERFORMANCE: preconexiones + fuentes con display=swap
+       ═══════════════════════════════════════════════════════════ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Google Material Symbols Outlined -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-    rel="stylesheet"
-  />
-
-  <!-- Google Material Components Web (Material Design CSS + Ripple/Elevation) -->
+  <!-- Material Components Web CSS: carga ASINCRONA para no bloquear el primer pintado -->
   <link
     rel="stylesheet"
     href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css"
+    media="print"
+    onload="this.media='all'"
   />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css"
+    />
+  </noscript>
 
-  <!-- Estilos propios del proyecto -->
+  <!-- Estilos propios -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- =====================================================================
-       FONDO DE VIDEO FIJO + CAPA CREMA / BEIGE TRANSLÚCIDA
-       - En escritorio (horizontal): se reproduce horizontal tal cual está.
-       - En móvil / vertical: se rota automáticamente 90° a vertical.
-       - Fallback elegante por si el navegador bloquea o aún carga el video.
-       ===================================================================== -->
+
+  <!-- Enlace de salto para navegación con teclado / lector de pantalla -->
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       FONDO DE VIDEO FIJO
+       ══════════════════════════════════════════════════════════════════ -->
   <div class="bg-stage" aria-hidden="true">
     <div class="bg-fallback"></div>
     <video
@@ -116,47 +102,42 @@
     >
       <source src="assets/fondo-horizontal.mp4" type="video/mp4" />
     </video>
-    <!-- Capa de transparencia que convierte el blanco del video en tono crema / beige cálido -->
     <div class="video-cream-overlay"></div>
   </div>
 
-  <!-- =====================================================================
-       MODO ESCRITORIO: PANELES LATERALES SÓLIDOS (MISMO ESTILO QUE EL FULLER)
-       (En pantallas >= 900px enmarcan la columna central sin texto de relleno)
-       ===================================================================== -->
+  <!-- Paneles laterales escritorio -->
   <aside class="desktop-side-panel desktop-side-panel--left" aria-hidden="true">
     <div class="side-panel-solid"></div>
   </aside>
-
   <aside class="desktop-side-panel desktop-side-panel--right" aria-hidden="true">
     <div class="side-panel-solid"></div>
   </aside>
 
-  <!-- =====================================================================
-       CONTENEDOR PRINCIPAL DE LA INVITACIÓN (COLUMNA MOBILE-FIRST CENTRADA)
-       ===================================================================== -->
-  <main class="invitation-shell">
+  <!-- ══════════════════════════════════════════════════════════════════
+       CONTENIDO PRINCIPAL
+       ══════════════════════════════════════════════════════════════════ -->
+  <main id="contenido-principal" tabindex="-1" class="invitation-shell">
 
-    <!-- ===================================================================
-         DIAPOSITIVA 1: HERO / PORTADA
-         - Medio círculo sólido magenta cubriendo la zona superior y el título
-         - Título "SOMATIC ACT" en letras blancas sobre fondo magenta
-         - Tarjeta glassmorfismo con Texto 1 debajo del medio círculo
-         - Botón/indicador inferior Material Design para scroll suave
-         =================================================================== -->
+    <!-- ══ DIAPOSITIVA 1: HERO ══════════════════════════════════════ -->
     <section id="diapositiva-1" class="slide slide--hero" aria-label="Portada Somatic Act">
       <div class="slide-inner hero-inner">
-        <!-- Medio círculo sólido superior que cubre toda la zona de arriba y el título -->
+
+        <!-- Domo magenta: título + palabras breves de curiosidad.
+             El domo crece para llenar la portada (menos espacio vacío abajo) -->
         <div class="hero-top-dome" data-reveal data-delay="0">
           <header class="hero-header" data-parallax="0.06">
             <h1 class="hero-title" aria-label="Somatic Act">
               <span class="hero-title-top">SOMATIC</span>
               <span class="hero-title-bottom">ACT</span>
             </h1>
+            <p class="hero-hook">respira · siente · recuerda</p>
+            <p class="hero-tagline">
+              Tu cuerpo recuerda<br />lo que la mente olvida.
+            </p>
           </header>
         </div>
 
-        <!-- Bloque de texto: Tarjeta Glassmorfismo con Texto 1 -->
+        <!-- Tarjeta glassmorfismo con texto de instrucción -->
         <article class="glass-card hero-card" data-reveal data-delay="180">
           <p class="text-body text-body--lead">
             para activar esta performance<br />
@@ -166,7 +147,7 @@
           <div class="accent-divider" aria-hidden="true"></div>
         </article>
 
-        <!-- Indicador inferior: Botón Google Material Symbols con scroll suave -->
+        <!-- Flecha de scroll -->
         <div class="scroll-cue-wrap" data-reveal data-delay="300">
           <button
             id="scroll-down-btn"
@@ -176,34 +157,35 @@
             data-target="#diapositiva-2"
           >
             <span class="mdc-icon-button__ripple"></span>
-            <span class="material-symbols-outlined md3-scroll-icon" aria-hidden="true">
-              keyboard_arrow_down
+            <span class="md3-scroll-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" focusable="false">
+                <path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+              </svg>
             </span>
           </button>
         </div>
+
       </div>
     </section>
 
-    <!-- ===================================================================
-         DIAPOSITIVA 2: INFORMACIÓN
-         - Tarjeta principal estilo glassmorfismo con Texto 2
-         - Gráficos orgánicos celulares decorativos alrededor del cristal
-         =================================================================== -->
+    <!-- ══ DIAPOSITIVA 2: INFORMACIÓN ════════════════════════════════ -->
     <section id="diapositiva-2" class="slide slide--info" aria-label="Información de la performance">
       <div class="slide-inner">
+        <h2 class="sr-only">Sobre la performance</h2>
         <div class="info-stage">
-          <!-- Gráficos decorativos orgánicos (respiración celular) alrededor del cristal -->
+
+          <!-- Ornamentos celulares -->
           <div class="info-ornament info-ornament--top-left" data-reveal data-delay="40" aria-hidden="true">
             <svg viewBox="0 0 140 140" class="ornament-svg" fill="none">
               <defs>
                 <radialGradient id="cellMagenta" cx="35%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#f7f0e9" stop-opacity="0.9" />
-                  <stop offset="45%" stop-color="#9e1557" stop-opacity="0.72" />
+                  <stop offset="0%"   stop-color="#f7f0e9" stop-opacity="0.9" />
+                  <stop offset="45%"  stop-color="#9e1557" stop-opacity="0.72" />
                   <stop offset="100%" stop-color="#731043" stop-opacity="0.88" />
                 </radialGradient>
                 <radialGradient id="cellBlue" cx="35%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
-                  <stop offset="50%" stop-color="#4eacd4" stop-opacity="0.72" />
+                  <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.9" />
+                  <stop offset="50%"  stop-color="#4eacd4" stop-opacity="0.72" />
                   <stop offset="100%" stop-color="#2c88b0" stop-opacity="0.85" />
                 </radialGradient>
               </defs>
@@ -211,7 +193,7 @@
               <circle cx="52" cy="54" r="30" fill="url(#cellMagenta)" />
               <circle cx="88" cy="40" r="18" fill="url(#cellBlue)" />
               <circle cx="32" cy="86" r="12" fill="url(#cellBlue)" />
-              <circle cx="72" cy="74" r="9" fill="url(#cellMagenta)" />
+              <circle cx="72" cy="74" r="9"  fill="url(#cellMagenta)" />
               <circle cx="106" cy="60" r="6" fill="#9e1557" fill-opacity="0.55" />
             </svg>
           </div>
@@ -222,26 +204,26 @@
               <circle cx="66" cy="54" r="24" stroke="#9e1557" stroke-opacity="0.30" stroke-width="1.2" stroke-dasharray="3 4" />
               <circle cx="42" cy="36" r="11" fill="#4eacd4" fill-opacity="0.65" />
               <circle cx="88" cy="76" r="14" fill="#9e1557" fill-opacity="0.55" />
-              <circle cx="94" cy="34" r="6" fill="#4eacd4" fill-opacity="0.75" />
+              <circle cx="94" cy="34" r="6"  fill="#4eacd4" fill-opacity="0.75" />
             </svg>
           </div>
 
           <div class="info-ornament info-ornament--bottom-right" data-reveal data-delay="180" aria-hidden="true">
             <svg viewBox="0 0 150 130" class="ornament-svg" fill="none">
               <path d="M18 98 C 66 112, 114 82, 134 26" stroke="#4eacd4" stroke-opacity="0.45" stroke-width="1.6" />
-              <circle cx="92" cy="74" r="26" fill="url(#cellBlue)" />
-              <circle cx="58" cy="88" r="15" fill="url(#cellMagenta)" />
+              <circle cx="92" cy="74"  r="26" fill="url(#cellBlue)" />
+              <circle cx="58" cy="88"  r="15" fill="url(#cellMagenta)" />
               <circle cx="120" cy="50" r="11" fill="url(#cellMagenta)" />
-              <circle cx="110" cy="96" r="7" fill="#4eacd4" fill-opacity="0.7" />
-              <circle cx="40" cy="72" r="5" fill="#9e1557" fill-opacity="0.5" />
+              <circle cx="110" cy="96" r="7"  fill="#4eacd4" fill-opacity="0.7" />
+              <circle cx="40"  cy="72" r="5"  fill="#9e1557" fill-opacity="0.5" />
             </svg>
           </div>
 
           <div class="info-ornament info-ornament--bottom-left" data-reveal data-delay="220" aria-hidden="true">
             <svg viewBox="0 0 80 80" class="ornament-svg" fill="none">
               <circle cx="38" cy="40" r="18" fill="url(#cellMagenta)" />
-              <circle cx="58" cy="24" r="8" fill="url(#cellBlue)" />
-              <circle cx="22" cy="58" r="5" fill="#4eacd4" fill-opacity="0.7" />
+              <circle cx="58" cy="24" r="8"  fill="url(#cellBlue)" />
+              <circle cx="22" cy="58" r="5"  fill="#4eacd4" fill-opacity="0.7" />
             </svg>
           </div>
 
@@ -260,22 +242,17 @@
               </p>
             </div>
           </article>
+
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         DIAPOSITIVA 3: ELENCO
-         - Contenedor glassmorfismo con título "Elenco"
-         - Bloque destacado: "Titular" + "Virginia Nogués" sobre línea divisoria
-         - Lista vertical: 4 nombres separados por líneas horizontales
-         =================================================================== -->
+    <!-- ══ DIAPOSITIVA 3: ELENCO ══════════════════════════════════════ -->
     <section id="diapositiva-3" class="slide slide--cast" aria-label="Elenco">
       <div class="slide-inner">
         <article class="glass-card cast-card" data-reveal data-delay="60">
           <h2 class="section-heading" data-reveal data-delay="120">ELENCO</h2>
 
-          <!-- Bloque destacado: Titular -->
           <div class="cast-titular" data-reveal data-delay="190">
             <span class="cast-role">Titular</span>
             <p class="cast-name cast-name--lead">Virginia Nogués</p>
@@ -284,8 +261,7 @@
 
           <hr class="cast-divider cast-divider--strong" />
 
-          <!-- Lista vertical de 4 integrantes -->
-          <ul class="cast-list">
+          <ul class="cast-list" role="list">
             <li class="cast-item" data-reveal data-delay="240">
               <span class="cast-name">Alejandra Albero</span>
             </li>
@@ -303,22 +279,23 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         DIAPOSITIVA 4: FECHA Y UBICACIÓN
-         - Encabezado de fecha y hora: "1 DIC" (grande), "2026" y "16:15"
-         - Contenedor de ubicación glassmorfismo responsivo con iframe Maps
-         =================================================================== -->
+    <!-- ══ DIAPOSITIVA 4: FECHA Y UBICACIÓN ════════════════════════ -->
     <section id="diapositiva-4" class="slide slide--event" aria-label="Fecha y ubicación">
       <div class="slide-inner">
+        <h2 class="sr-only">Fecha y ubicación</h2>
         <header class="event-datetime glass-card" data-reveal data-delay="60">
-          <p class="event-day" data-reveal data-delay="120">1 DIC</p>
+          <p class="event-day"  data-reveal data-delay="120">1 DIC</p>
           <p class="event-year" data-reveal data-delay="180">2026</p>
           <p class="event-time" data-reveal data-delay="240">16:15</p>
         </header>
 
         <div class="glass-card map-card" data-reveal data-delay="300">
           <div class="map-header">
-            <span class="material-symbols-outlined map-pin-icon" aria-hidden="true">location_on</span>
+            <span class="map-pin-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+                <path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9 2.5 2.5 0 0 1 12 11.5z" />
+              </svg>
+            </span>
             <span class="map-label">Escuela de Artes Escénicas, Visuales y Música UG</span>
           </div>
           <div class="map-frame-wrap">
@@ -330,7 +307,7 @@
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
-              title="Mapa de ubicación - Escuela de Artes Escénicas, Visuales y Música UG"
+              title="Mapa de ubicación — Escuela de Artes Escénicas, Visuales y Música UG"
             ></iframe>
           </div>
         </div>
@@ -339,44 +316,48 @@
 
   </main>
 
-  <!-- =====================================================================
-       FOOTER / FULLER SÓLIDO A ANCHO COMPLETO (#9e1557, #4eacd4, #f7f0e9)
-       - Botón Google Material Design: "WhatsApp"
-       - Botón Google Material Design: "Conoce el programa"
-       - Dos logos alineados en la parte inferior (izquierda y derecha)
-       ===================================================================== -->
+  <!-- ══════════════════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════════════════ -->
   <footer id="footer-fuller" class="site-footer" aria-label="Contacto y créditos">
     <div class="footer-top-band">
       <div class="footer-content">
         <div class="footer-actions" data-reveal data-delay="80">
-          <!-- Botón Material Design: WhatsApp -->
           <a
             href="https://wa.me/34635345428"
             target="_blank"
             rel="noopener noreferrer"
             class="mdc-button mdc-button--raised md3-btn md3-btn--whatsapp"
+            aria-label="Contactar por WhatsApp"
           >
             <span class="mdc-button__ripple"></span>
-            <span class="material-symbols-outlined mdc-button__icon" aria-hidden="true">chat</span>
+            <span class="mdc-button__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+                <path fill="currentColor" d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+              </svg>
+            </span>
             <span class="mdc-button__label">WhatsApp</span>
           </a>
 
-          <!-- Botón Material Design: Conoce el programa -->
           <a
             href="https://www.instagram.com/p/DgQECeaI2W5/?img_index=1"
             target="_blank"
             rel="noopener noreferrer"
             class="mdc-button mdc-button--raised md3-btn md3-btn--program"
+            aria-label="Ver el programa completo en Instagram"
           >
             <span class="mdc-button__ripple"></span>
-            <span class="material-symbols-outlined mdc-button__icon" aria-hidden="true">menu_book</span>
+            <span class="mdc-button__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+                <path fill="currentColor" d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z" />
+              </svg>
+            </span>
             <span class="mdc-button__label">Conoce el programa</span>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Franja inferior sólida #f7f0e9 con los dos logos alineados izquierda y derecha -->
     <div class="footer-logos-band">
       <div class="footer-logos-inner">
         <div class="footer-logo-slot footer-logo-slot--left">
@@ -384,6 +365,9 @@
             src="assets/logo-1.png"
             alt="Peligro: Edificio Tomado"
             class="footer-logo-img footer-logo-img--multiply"
+            width="120"
+            height="54"
+            loading="lazy"
           />
         </div>
         <div class="footer-logo-slot footer-logo-slot--right">
@@ -391,15 +375,17 @@
             src="assets/logo-2.png"
             alt="Universidad de Guanajuato"
             class="footer-logo-img"
+            width="120"
+            height="54"
+            loading="lazy"
           />
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Google Material Components Web JS (para Ripple oficial) -->
-  <script src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
-  <!-- Lógica de scroll, parallax e interacciones -->
-  <script src="script.js"></script>
+  <!-- Material Components Web JS (defer = no bloquea render) -->
+  <script src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
