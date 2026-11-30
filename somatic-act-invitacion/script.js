@@ -57,25 +57,47 @@ function initScrollReveal() {
     return;
   }
 
+  const revealEl = (el) => {
+    if (el.classList.contains("is-visible") || el.dataset.revealing === "1") return;
+    el.dataset.revealing = "1";
+    const delay = Number(el.dataset.delay || 0);
+    window.setTimeout(() => {
+      el.classList.add("is-visible");
+    }, delay);
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const delay = Number(el.dataset.delay || 0);
-        window.setTimeout(() => {
-          el.classList.add("is-visible");
-        }, delay);
-        observer.unobserve(el);
+        revealEl(entry.target);
+        observer.unobserve(entry.target);
       });
     },
     {
-      threshold: 0.14,
-      rootMargin: "0px 0px -6% 0px",
+      threshold: 0.05,
+      rootMargin: "0px 0px 24px 0px",
     }
   );
 
   targets.forEach((el) => observer.observe(el));
+
+  // Respaldo al llegar al final de la página para asegurar visibilidad de todo el footer
+  window.addEventListener(
+    "scroll",
+    () => {
+      const vh = window.innerHeight || 0;
+      targets.forEach((el) => {
+        if (el.classList.contains("is-visible")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 24) {
+          revealEl(el);
+          observer.unobserve(el);
+        }
+      });
+    },
+    { passive: true }
+  );
 }
 
 /**
