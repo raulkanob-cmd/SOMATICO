@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   runSafely(initScrollReveal, "initScrollReveal");
   runSafely(initSlideSnap, "initSlideSnap");
   runSafely(initSmoothScrollCue, "initSmoothScrollCue");
+  runSafely(initCountdown, "initCountdown");
   runSafely(initMaterialButtons, "initMaterialButtons");
   runSafely(initScrollParallax, "initScrollParallax");
   runSafely(ensureBackgroundVideoPlays, "ensureBackgroundVideoPlays");
@@ -163,18 +164,59 @@ function initScrollParallax() {
 }
 
 /**
- * Botón inferior de la portada: salta directo a la siguiente diapositiva
- * usando el mismo controlador de navegación (una diapositiva por gesto).
+ * Botones de la portada (flecha inferior y botón de conteo): saltan a su
+ * diapositiva destino usando el controlador de navegación.
  */
 function initSmoothScrollCue() {
-  const btn = document.getElementById("scroll-down-btn");
-  if (!btn) return;
-
-  btn.addEventListener("click", () => {
-    if (slideNav) {
-      slideNav.goToSelector(btn.getAttribute("data-target"));
-    }
+  const buttons = document.querySelectorAll("#scroll-down-btn, #hero-countdown-btn");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-target");
+      if (slideNav && target) {
+        slideNav.goToSelector(target);
+      } else if (target) {
+        const el = document.querySelector(target);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   });
+}
+
+/**
+ * Conteo regresivo en vivo (Horas, Minutos, Segundos) para el 1 DIC 2026 a las 16:15.
+ */
+function initCountdown() {
+  const targetTime = new Date("2026-12-01T16:15:00-06:00").getTime();
+  const heroText = document.getElementById("hero-countdown-text");
+  const hrsEl = document.getElementById("cd-hours");
+  const minsEl = document.getElementById("cd-mins");
+  const secsEl = document.getElementById("cd-secs");
+
+  if (!heroText && !hrsEl) return;
+
+  const pad = (n) => String(n).padStart(2, "0");
+
+  const update = () => {
+    const diff = Math.max(0, targetTime - Date.now());
+    const totalSecs = Math.floor(diff / 1000);
+    const hrs = Math.floor(totalSecs / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+
+    const hStr = pad(hrs);
+    const mStr = pad(mins);
+    const sStr = pad(secs);
+
+    if (heroText) {
+      heroText.textContent = diff === 0 ? "¡Hoy · 16:15!" : `${hStr}:${mStr}:${sStr}`;
+    }
+    if (hrsEl) hrsEl.textContent = hStr;
+    if (minsEl) minsEl.textContent = mStr;
+    if (secsEl) secsEl.textContent = sStr;
+  };
+
+  update();
+  window.setInterval(update, 1000);
 }
 
 /* ==========================================================================
